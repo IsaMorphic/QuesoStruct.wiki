@@ -1,4 +1,4 @@
-## Welcome to the QuesoStruct wiki!
+### Welcome to the QuesoStruct wiki!
 
 Here you'll find the main documentation on how to use QuesoStruct with your projects.  
 
