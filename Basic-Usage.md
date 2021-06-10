@@ -51,7 +51,8 @@ But that's only the first part of it.  Now you must create a `Context` instance 
 ```csharp
 var context = new Context(stream /* some .NET Stream object, most likely a FileStream or MemoryStream */,
                           Endianess.Little /* or Endianess.Big. You may also use Context.SystemEndianess */, 
-                          Encoding.ASCII /* only matters if you are using QuesoStruct.NullTerminatingString, 											but must be specified either way */);
+                          Encoding.ASCII /* only matters if you are using QuesoStruct.NullTerminatingString 
+                                            but must be specified either way */);
 ```
 
 Now you may use the `Read` and `Write` methods as you see fit:
