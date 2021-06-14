@@ -28,13 +28,19 @@ public partial class MyStruct
 
 It is essentially a 32-bit precision 3-vector with some attached metadata, the `Id` field.  
 
-A few important points to make about the expectations the code generator has as far as how you should write up your data fields:
+There are a few important points to make about the expectations the code generator has. 
+
+Most importantly, **you must declare your class as `partial`!!!**
+
+Next, regarding the declaration of your data fields:
 
 1. There is a limited set of types that you may use.  These include `byte`, `sbyte`, `ushort`, `short`, `uint`, `int`, `ulong`, `long`, `float`, and `double`.  Because of the large variety of ways other types such as `bool` may be handled, it is not included as a primitive of QuesoStruct, as the other integer data types are often sufficient and can be processed using a `bool`ean expression. 
 
    **Know that data fields may additionally be of any other type you create as long as you have marked it up for use with QuesoStruct.**
 
 2. The primitive types may only be written by their short aliases, i.e how they are written in #1.  The long aliases such as `UInt8`, `Int32`, `Single`, `Double`, etc. will not be handled properly by QuesoStruct's generator *(yet. defo is a TODO for v1.1)*  
+
+3. Any data members annotated with `[StructMember]` **MUST** be `public` properties with both `get` and `set` implemented.
 
 ### Using generated serialization code
 
